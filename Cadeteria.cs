@@ -108,11 +108,13 @@ namespace CadeteriaEspacio
         }
 
 
-        public void GenerarInforme()
+        public string GenerarInforme()
         {
-            Console.WriteLine($"\n=== INFORME FINAL DE LA JORNADA ===");
-            Console.WriteLine($"Cadetería: {nombre}");
-            Console.WriteLine($"=====================================");
+            var informe = new System.Text.StringBuilder();
+            
+            informe.AppendLine($"\n=== INFORME FINAL DE LA JORNADA ===");
+            informe.AppendLine($"Cadetería: {nombre}");
+            informe.AppendLine($"=====================================");
             
             float totalGeneral = 0;
             int totalEnvios = 0;
@@ -124,28 +126,30 @@ namespace CadeteriaEspacio
                 int enviosCadete = pedidosDelCadete.Count(p => p.EstadoPedido());
                 int pedidosAsignados = pedidosDelCadete.Count;
                 
-                Console.WriteLine($"\nCadete: {cadete.ObtenerNombre()} (ID: {cadete.ObtenerID()})");
-                Console.WriteLine($"  - Pedidos asignados: {pedidosAsignados}");
-                Console.WriteLine($"  - Envíos realizados: {enviosCadete}");
-                Console.WriteLine($"  - Jornal a cobrar: ${jornalCadete}");
+                informe.AppendLine($"\nCadete: {cadete.ObtenerNombre()} (ID: {cadete.ObtenerID()})");
+                informe.AppendLine($"  - Pedidos asignados: {pedidosAsignados}");
+                informe.AppendLine($"  - Envíos realizados: {enviosCadete}");
+                informe.AppendLine($"  - Jornal a cobrar: ${jornalCadete}");
                 
                 totalGeneral += jornalCadete;
                 totalEnvios += enviosCadete;
             }
             
-            Console.WriteLine($"\n=====================================");
-            Console.WriteLine($"TOTAL GENERAL:");
-            Console.WriteLine($"  - Total envíos: {totalEnvios}");
-            Console.WriteLine($"  - Monto total: ${totalGeneral}");
-            Console.WriteLine($"  - Pedidos sin asignar: {ObtenerPedidosNoAsignados().Count}");
+            informe.AppendLine($"\n=====================================");
+            informe.AppendLine($"TOTAL GENERAL:");
+            informe.AppendLine($"  - Total envíos: {totalEnvios}");
+            informe.AppendLine($"  - Monto total: ${totalGeneral}");
+            informe.AppendLine($"  - Pedidos sin asignar: {ObtenerPedidosNoAsignados().Count}");
             
             if (listadoCadetes.Count > 0)
             {
                 double promedioEnvios = (double)totalEnvios / listadoCadetes.Count;
-                Console.WriteLine($"  - Promedio de envíos por cadete: {promedioEnvios:F2}");
+                informe.AppendLine($"  - Promedio de envíos por cadete: {promedioEnvios:F2}");
             }
             
-            Console.WriteLine($"=====================================\n");
+            informe.AppendLine($"=====================================\n");
+            
+            return informe.ToString();
         }
         
     }

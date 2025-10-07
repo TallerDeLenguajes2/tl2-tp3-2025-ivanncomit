@@ -36,9 +36,9 @@ namespace CadeteEspacio
         {
             return telefono;
         }
-        public void InfoCadete()
+        public string InfoCadete()
         {
-            System.Console.WriteLine($"Nombre: {ObtenerNombre()} | ID: {ObtenerID()} | Telefono: {ObtenerTelefono()}");
+            return $"Nombre: {ObtenerNombre()} | ID: {ObtenerID()} | Telefono: {ObtenerTelefono()}";
         }
     }
 }

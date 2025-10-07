@@ -51,11 +51,11 @@ namespace PedidosEspacio
         }
         public void VerDireccionCliente()
         {
-            System.Console.WriteLine("La direccion del Cliente es: " + cliente.ObtenerDireccion());;
+            return "La direccion del Cliente es: " + cliente.ObtenerDireccion();
         }
         public void VerDatosCliente()
         {
-            System.Console.WriteLine("Nombre: " + cliente.ObtenerNombre() + "| Direccion: " + cliente.ObtenerDireccion() + "| Telefono: " + cliente.ObtenerTelefono()+ "| Datos de referencia para entrega: " + cliente.ObtenerDatosReferencia());;
+            return "Nombre: " + cliente.ObtenerNombre() + "| Direccion: " + cliente.ObtenerDireccion() + "| Telefono: " + cliente.ObtenerTelefono()+ "| Datos de referencia para entrega: " + cliente.ObtenerDatosReferencia();
         }
 
         public bool EstadoPedido()
