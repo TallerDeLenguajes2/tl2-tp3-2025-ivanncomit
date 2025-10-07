@@ -1,0 +1,20 @@
+[
+    {
+        "Id": 1,
+        "Nombre": "Roberto Gonzalez",
+        "Direccion": "Av Siria 215",
+        "Telefono": "4360000"
+    },
+    {
+        "Id": 2,
+        "Nombre": "Juan Domingo",
+        "Direccion": "25 de mayo 432",
+        "Telefono": "4370000"
+    },
+    {
+        "Id": 3,
+        "Nombre": "Ignacio Rodriguez",
+        "Direccion": "Av America 240",
+        "Telefono": "4371234"
+    }
+]
